@@ -1,43 +1,69 @@
-# AutoMail - RAG Email & Browser Automation Engine
+# Mail Assistant
 
-An enterprise-grade email and browser automation system integrating Chrome Webdriver, Gmail attachment pipelines, vector databases, and LLM responders.
+Sorts messages and writes reply drafts for a person to check.
 
-# Overview
-Managing corporate email channels manually introduces high operational overhead, with response delays directly impacting customer satisfaction. `AutoMail` provides a production-grade email automation engine. It automates Chrome interactions, downloads Gmail attachments, indexes content in a local vector database, and generates context-aware email responses using LLM prompts, providing a framework for autonomous customer service.
+<!-- demo:start -->
+[![Watch the demo of Mail Assistant](https://sreechakra180.github.io/project-videos/offline-mail-sorter/thumb.jpg)](https://sreechakra180.github.io/project-videos/offline-mail-sorter/)
 
-# Core Engineering Highlights
-* **Chrome Browser Driver**: Automates browser navigation, content extraction, and page interactions.
-* **Gmail Attachment Ingestion**: Automates Gmail attachment downloads and processes files.
-* **Vector DB & Embeddings Engine**: Indexes parsed email text and attachments into a local vector database for semantic search.
-* **LLM Connector**: Generates personalized email replies using structured prompt templates.
-* **Structured Logging & Retries**: Employs robust logging and error recovery across automation runs.
+**[Watch the video](https://sreechakra180.github.io/project-videos/offline-mail-sorter/)** (2:46, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/offline-mail-sorter/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# System Architecture
+**Status:** Completed core - offline demo
+<!-- demo:end -->
+
+## The problem
+
+Support teams answer the same questions every day, and important messages get lost between spam and small talk.
+
+## What it does
+
+- Finds spam and says why
+- Label and priority
+- Drafts based on company notes
+- Asks a person when unsure
+
+## How it works
+
 ```mermaid
-graph TD
-    Gmail[Gmail API / Mailbox] --> |Fetch Mail & Attachments| Ingest[Ingestion Pipeline]
-    Ingest --> |Extract Text| VectorDB[Local Vector Database]
-    Chrome[Chrome Automation] --> |Scrape Web Data| Ingest
-    VectorDB --> |Context Retrieval| LLMConnector[LLM Response Generator]
-    LLMConnector --> |Generate Reply| Gmail
+flowchart LR
+    n00["Message<br/>Sample inbox"]
+    n10["Spam check<br/>Rules with reasons"]
+    n20["Label<br/>Topic and priority"]
+    n21["Note search<br/>Best matching note"]
+    n30["Draft<br/>Checked by a person"]
+    n00 --> n10
+    n10 --> n20
+    n10 --> n21
+    n20 --> n30
+    n21 --> n30
 ```
-* **Browser Driver Service**: Automates Chrome sessions and web scraping tasks.
-* **Database Layer**: Local vector storage indexing transaction contexts and email threads.
-* **AI Orchestration**: Generates context-aware draft replies based on retrieved notes.
 
-# Tech Stack & Engineering Rationale
-* **Python** -> Rapid system integration and rich web library support.
-* **Vector Database** -> High-performance embedding indexer for email context searches.
-* **Chrome Webdriver / Automation Tools** -> Automates web scraping and interactions.
-* **LLM Engine** -> Generates human-like response drafts.
+| Part | Where | What it does |
+|---|---|---|
+| Start | `email_automation_system/main.py` | Runs the demo |
+| Steps | `email_automation_system/tasks/task_dispatcher.py` | Order of the work |
+| Note search | `email_automation_system/ai_engine/vector_db.py` | Finds the best note |
+| Spam | `email_automation_system/applications/gmail/spam_detection.py` | Rules with reasons |
+| Tests | `email_automation_system/tests/test_gmail.py` | Five tests |
 
-# Engineering Challenges Solved
-* **Attachment Serialization and Formatting**: Email attachments come in various formats (PDFs, images, Excel), making text extraction difficult. The pipeline addresses this by deploying specialized extraction modules that convert raw document layouts into clean text blocks before vectorization, ensuring data consistency.
+## Design decisions
 
-# Future Expansion
-* **Multi-Channel Automation**: Expand pipelines to support Slack, Discord, and CRM interfaces.
-* **Human-in-the-Loop Review**: Build a review dashboard allowing managers to approve drafts before sending.
-* **Observed Sentiment Classification**: Classify incoming emails by urgency and sentiment to prioritize replies.
+- Works offline and explains its decisions
+- It writes drafts, it never sends
 
-# Developer Notes
-This system was built to construct an enterprise-grade automation backend. Prototyping focused on data cleaning and vector search alignment, showing that reliable automation requires combining database indexing with browser drivers.
+## Run it
+
+```
+cd email_automation_system
+python main.py --drafts
+python -m unittest tests.test_gmail
+```
+
+## Built with
+
+Python, standard library
+
+## Known limits
+
+- Not connected to Gmail or Chrome
+- Uses rules, not a language model
+- About 45 other files in this folder are still empty

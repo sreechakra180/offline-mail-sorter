@@ -1,300 +1,47 @@
-﻿
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{
+  "note": "Invented sample data",
+  "notes": [
+    {
+      "title": "Refund rules",
+      "text": "Refunds for a double payment or a wrong invoice arrive on your card within five working days."
+    },
+    {
+      "title": "Delivery times",
+      "text": "Orders arrive within three working days, and the tracking link is in the shipping message."
+    },
+    {
+      "title": "Login help",
+      "text": "You can reset your login on the sign-in page with the link Forgot password."
+    }
+  ],
+  "messages": [
+    {
+      "from": "asha@example.com",
+      "name": "Asha Nair",
+      "subject": "Charged twice",
+      "body": "Hello. My invoice shows the same payment two times. Can you refund one payment?",
+      "expected": "draft"
+    },
+    {
+      "from": "ravi@example.com",
+      "name": "Ravi Das",
+      "subject": "Where is my order?",
+      "body": "I ordered a lamp last week. When does it arrive? I have no tracking link.",
+      "expected": "draft"
+    },
+    {
+      "from": "prize@example.net",
+      "name": "Prize Team",
+      "subject": "You are a WINNER!!!",
+      "body": "Claim your prize within 24 hours. Send your bank details to http://192.0.2.10/claim",
+      "expected": "spam folder"
+    },
+    {
+      "from": "meera@example.com",
+      "name": "Meera Iyer",
+      "subject": "School project",
+      "body": "We are students. Can you give us a tour of your office in March?",
+      "expected": "ask a person"
+    }
+  ]
+}

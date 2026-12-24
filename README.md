@@ -5,7 +5,7 @@ Sorts messages and writes reply drafts for a person to check.
 <!-- demo:start -->
 [![Watch the demo of Mail Assistant](https://sreechakra180.github.io/project-videos/offline-mail-sorter/thumb.jpg)](https://sreechakra180.github.io/project-videos/offline-mail-sorter/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/offline-mail-sorter/)** (3:01, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/offline-mail-sorter/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/offline-mail-sorter/)** (3:01, AI voice) · [Google Drive](https://drive.google.com/file/d/1nCqs9YFJZ4yBuL1FzfovZl0FEe3EuUWE/view) · **[MP4 file](https://sreechakra180.github.io/project-videos/offline-mail-sorter/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed core - offline demo
 <!-- demo:end -->
